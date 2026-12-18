@@ -1,0 +1,11 @@
+# /etc/systemd/system/nycdob-pages-refresh.timer — Sundays 05:30 New York time: about 30 requests to NYC Open Data a week.
+[Unit]
+Description=NYC DOB Violations pages data, Sundays 05:30 America/New_York
+
+[Timer]
+OnCalendar=Sun *-*-* 05:30:00 America/New_York
+Persistent=true
+RandomizedDelaySec=20m
+
+[Install]
+WantedBy=timers.target

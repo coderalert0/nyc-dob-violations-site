@@ -691,6 +691,8 @@ Checked against city sources on November 4, 2026. Independent app. Not affiliate
 | HPD housing violations and complaints | [HPD Online](https://hpdonline.nyc.gov/hpdonline/) |
 | OATH and ECB summonses | [OATH summons finder](https://a820-ecbticketfinder.nyc.gov/searchHome.action) |
 
+This site's [building lookup](https://nycdob.5-78-157-32.sslip.io/) lists every NYC building with an open DOB or ECB violation, with ECB penalties still due and open HPD counts, refreshed weekly from NYC Open Data, and explains each [DOB violation type and ECB infraction code](https://nycdob.5-78-157-32.sslip.io/violation-codes). The city's own systems above stay the official record.
+
 ## NYC Open Data sets
 
 The same records are published as public datasets, which is what the app reads:

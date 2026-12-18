@@ -1,0 +1,23 @@
+# /etc/systemd/system/nycdob-pages-refresh.service — rebuild the building and code pages' data from NYC Open Data
+# (server/build_data.py). Runs as the unprivileged user "nycdobpages" at low CPU/IO priority with a memory ceiling,
+# because the box also runs other apps. The web container picks up the new file by itself.
+[Unit]
+Description=NYC DOB Violations pages: weekly data from NYC Open Data
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=nycdobpages
+Group=nycdobpages
+ExecStart=/bin/sh -c 'find /srv/nycdob-pages/logs -name "refresh-*.log" -mtime +120 -delete; exec /usr/bin/python3 -I /srv/nycdob-pages/app/build_data.py --data /srv/nycdob-pages/data >> /srv/nycdob-pages/logs/refresh-$(date -u +%%Y%%m%%d).log 2>&1'
+Nice=15
+IOSchedulingClass=idle
+CPUQuota=100%
+MemoryHigh=500M
+MemoryMax=900M
+TimeoutStartSec=3h
+ProtectSystem=strict
+ReadWritePaths=/srv/nycdob-pages/data /srv/nycdob-pages/logs
+PrivateTmp=true
+NoNewPrivileges=true

@@ -174,3 +174,11 @@ footer.site a:hover { color: var(--navy); text-decoration: underline; }
   .foot { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .foot-links { columns: 1; }
 }
+
+/* Building lookup form on the home page (it searches the lookup pages, server/) */
+.lookup-home label { display: block; margin-bottom: 6px; color: var(--navy); font-size: 15px; font-weight: 700; }
+.lookup-home div { display: flex; gap: 8px; }
+.lookup-home input { flex: 1; min-width: 0; padding: 11px 14px; border: 1px solid #b9c2d0; border-radius: 10px; font: inherit; font-size: 17px; }
+.lookup-home button { padding: 11px 20px; border: 0; border-radius: 10px; background: var(--navy); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.lookup-home button:hover { background: var(--blue); }
+.lookup-home .note { margin-top: 10px; }

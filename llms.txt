@@ -21,6 +21,12 @@ Independent app. Not affiliated with or endorsed by the NYC Department of Buildi
 - [NYC parking structure inspection deadlines](https://coderalert0.github.io/nyc-dob-violations-site/parking-structure-inspection-local-law-126.md): NYC parking structure reports in the Bronx, Queens and Staten Island are due December 31, 2027. Local Law 126 filing windows and the move to a four-year cycle.
 - [NYC retaining wall inspection deadlines](https://coderalert0.github.io/nyc-dob-violations-site/retaining-wall-inspection-local-law-37.md): NYC retaining walls ten feet or higher facing a public right-of-way need inspection every five years. Cycle 3 deadlines by borough, filing rules and penalties.
 
+## Building and violation-code pages
+
+- [Building lookup](https://nycdob.5-78-157-32.sslip.io/): every NYC building with an open DOB or ECB violation, with its open DOB and ECB violations, ECB penalties still due and open HPD counts, refreshed weekly from NYC Open Data
+- [Violation codes](https://nycdob.5-78-157-32.sslip.io/violation-codes): every DOB violation type and ECB infraction code, with penalty amounts over five years and open cases
+- [llms.txt for the lookup](https://nycdob.5-78-157-32.sslip.io/llms.txt)
+
 ## App
 
 - [App Store listing](https://apps.apple.com/us/app/nyc-dob-violations/id6761253317): Free download for iPhone and iPad, iOS 17 or later

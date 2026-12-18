@@ -15,6 +15,19 @@
 
 <section class="wrap split">
   <div>
+    <h2>Look up a building's open violations</h2>
+    <p class="note">Every NYC building with an open DOB or ECB violation, with ECB penalties still due and open HPD counts. From NYC Open Data, refreshed weekly.</p>
+    <a class="more" href="{LOOKUP}violation-codes">DOB and ECB violation codes</a>
+  </div>
+  <form class="lookup-home" action="{LOOKUP}search" method="get" role="search">
+    <label for="q">Address or BIN</label>
+    <div><input id="q" name="q" type="search" placeholder="e.g. 180 Van Cortlandt Park South" maxlength="100" required><button type="submit">Look up</button></div>
+    <p class="note">Or browse <a href="{LOOKUP}borough/manhattan">Manhattan</a>, <a href="{LOOKUP}borough/bronx">the Bronx</a>, <a href="{LOOKUP}borough/brooklyn">Brooklyn</a>, <a href="{LOOKUP}borough/queens">Queens</a> and <a href="{LOOKUP}borough/staten-island">Staten Island</a> by neighborhood.</p>
+  </form>
+</section>
+
+<section class="wrap split">
+  <div>
     <h2>Next NYC building deadlines</h2>
     <p class="note">Checked against city sources on <time datetime="{UPDATED}">{UPDATED_LONG}</time>.</p>
     <a class="more" href="nyc-building-compliance-deadlines.html">Full calendar through 2029</a>

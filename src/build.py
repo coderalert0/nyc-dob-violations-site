@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / "src" / "pages"
 BASE = "https://coderalert0.github.io/nyc-dob-violations-site/"
 APP = "https://apps.apple.com/us/app/nyc-dob-violations/id6761253317"
+LOOKUP = "https://nycdob.5-78-157-32.sslip.io/"   # building and violation-code pages, server-rendered (server/)
 NAME = "NYC DOB Violations"
 UPDATED = "2026-11-04"
 UPDATED_LONG = date.fromisoformat(UPDATED).strftime("%B %-d, %Y")
@@ -98,6 +99,7 @@ def page(slug, title, description, body, *, schema=(), kind="article", robots="i
     <nav aria-label="Main">
       <a href="{root}{HUB}.html">Deadlines</a>
       <a href="{root}how-to-check-dob-violations.html">Check violations</a>
+      <a href="{LOOKUP}">Building lookup</a>
       <a href="{root}support.html">Support</a>
       <a class="cta" href="{APP}">Get the app</a>
     </nav>
@@ -114,7 +116,7 @@ def page(slug, title, description, body, *, schema=(), kind="article", robots="i
       <p>Deadlines summarize public city sources and are not legal advice. Confirm with the linked official source before you file.</p>
     </div>
     <nav aria-label="Guides"><p class="foot-title">Guides</p><div class="foot-links">{FOOTER_LINKS.replace('href="', f'href="{root}')}</div></nav>
-    <nav aria-label="App"><p class="foot-title">App</p><a href="{APP}">App Store</a><a href="{root}support.html">Support</a><a href="{root}privacy-policy.html">Privacy Policy</a><a href="{root}llms.txt">llms.txt</a></nav>
+    <nav aria-label="App"><p class="foot-title">App</p><a href="{APP}">App Store</a><a href="{LOOKUP}">Building lookup</a><a href="{LOOKUP}violation-codes">Violation codes</a><a href="{root}support.html">Support</a><a href="{root}privacy-policy.html">Privacy Policy</a><a href="{root}llms.txt">llms.txt</a></nav>
   </div>
 </footer>
 </body>
@@ -194,7 +196,7 @@ upcoming = '<ol class="timeline">' + "".join(
     f'<li><span class="when">{html.escape(when)}</span><span class="what"><a href="{href}">{html.escape(label)}</a><small>{html.escape(who)}</small></span></li>'
     for when, label, href, who in rows) + "</ol>"
 cards = "".join(f'<li><a href="{g["slug"]}.html">{html.escape(g["nav"])}</a></li>' for g in guides if g["slug"] != HUB)
-home = (PAGES / "home.html").read_text().replace("{APP}", APP).replace("{UPDATED_LONG}", UPDATED_LONG).replace("{UPDATED}", UPDATED)
+home = (PAGES / "home.html").read_text().replace("{APP}", APP).replace("{LOOKUP}", LOOKUP).replace("{UPDATED_LONG}", UPDATED_LONG).replace("{UPDATED}", UPDATED)
 home = home.replace("{UPCOMING}", upcoming).replace("{GUIDES}", f'<ul class="guides">{cards}</ul>')
 home_description = "iPhone and iPad app that tracks NYC DOB, ECB and HPD violations, complaints and inspection deadlines, free for one building, with guides to every NYC building filing date."
 home_schema = [
@@ -237,6 +239,12 @@ links = "\n".join(f'- [{g["h1"]}]({BASE}{g["slug"]}.md): {g["description"]}' for
 ## Guides
 
 {links}
+
+## Building and violation-code pages
+
+- [Building lookup]({LOOKUP}): every NYC building with an open DOB or ECB violation, with its open DOB and ECB violations, ECB penalties still due and open HPD counts, refreshed weekly from NYC Open Data
+- [Violation codes]({LOOKUP}violation-codes): every DOB violation type and ECB infraction code, with penalty amounts over five years and open cases
+- [llms.txt for the lookup]({LOOKUP}llms.txt)
 
 ## App
 
